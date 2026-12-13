@@ -1,0 +1,654 @@
+/* ==========================================================================
+   side-projects/side-projects.css — everything specific to the Side Projects page.
+   Shared things (colours, fonts, top bar, buttons) come from ../style.css, loaded first.
+
+   1. Page frame          5. The focus window (a project taken off the shelf)
+   2. Title and groups    6. The cartridges (NES, GBA) and the SD card
+   3. The discs (DVDs)    7. Phones
+   4. The diskette        8. Intro and entrance, 9. Reduced motion
+
+   Colours: one line per project (section 3, ".c-NAME"). Change them freely.
+   ========================================================================== */
+
+/* ---------- 1. Page frame ---------- */
+[hidden] { display: none !important; }
+
+html.sp-lock,
+html.sp-lock body { overflow: hidden; }
+
+.sp-main {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sp-pad: clamp(20px, 4vw, 48px);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 150px var(--sp-pad) 80px;
+  box-sizing: border-box;
+}
+
+/* ---------- 2. Title and groups ---------- */
+.sp-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(40px, 8vh, 80px);
+}
+.sp-title,
+.sp-intro-word {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 4.6vw, 60px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.sp-title::after {                    /* the line under the title */
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: 12px;
+  background: var(--accent);
+}
+.sp-sub {
+  max-width: 58ch;
+  margin: 22px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mute);
+}
+
+.sp-group + .sp-group { margin-top: clamp(56px, 10vh, 104px); }
+.sp-group-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 clamp(28px, 5vh, 48px);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.sp-group-title b { font-weight: 400; color: var(--accent); }
+
+/* a centred, wrapping row: a last, shorter row stays in the middle */
+.sp-grid {
+  --sp-d: clamp(150px, 24vw, 250px);        /* the width of one disc */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(30px, 5vw, 56px) clamp(22px, 3.6vw, 48px);
+}
+.sp-cell { width: var(--sp-d); min-width: 0; }
+
+.sp-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+  color: var(--fg);
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.sp-item:focus-visible { outline: none; }
+.sp-item:focus-visible .sp-name { text-decoration: underline; text-underline-offset: 6px; }
+.sp-name { font-family: var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.25; transition: color 0.25s ease; }
+.sp-meta { font-size: 11px; line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+@media (hover: hover) {
+  .sp-item:hover .sp-name { color: var(--accent); }
+}
+
+.sp-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  margin-top: clamp(64px, 12vh, 120px);
+  text-align: center;
+}
+.sp-fine { max-width: 60ch; margin: 0; font-size: 11px; line-height: 1.8; color: var(--mute); }
+
+/* ---------- 3. The discs: DVDs (a solid printed face, a clear hub ring in the middle, a thin silver edge) ---------- */
+.sp-fig { display: grid; place-items: center; width: 100%; aspect-ratio: 1; }       /* every object sits in the same square, so the row stays even */
+.sp-fig--shape { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6)); }          /* (a shadow on a clipped shape itself would be cut off, so it is on the wrapper) */
+
+.sp-disc {
+  --lab: var(--accent); --ink: #f1e9db; --rim: #f1e9db;
+  --face: radial-gradient(circle closest-side, color-mix(in srgb, var(--lab) 90%, #fff) 0, var(--lab) 62%, color-mix(in srgb, var(--lab) 84%, #000) 100%);
+  --sheen: conic-gradient(from 20deg, transparent, rgba(255,255,255,.17) 12%, transparent 25%, transparent 50%, rgba(255,255,255,.17) 62%, transparent 75%);
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  container-type: inline-size;         /* the printed lettering is sized from the disc's own width (cqw) */
+  background: var(--sheen), var(--face);
+  box-shadow: 0 0 0 1px rgba(214, 218, 224, 0.38), 0 14px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.45s var(--ease);
+}
+.sp-lab {                              /* the print: lettering above and below the hub */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  justify-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.sp-lab::before {                      /* the clear hub ring, with the spindle hole in it */
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 29%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--bg) 0 24%, rgba(232, 235, 240, 0.62) 25% 60%, rgba(196, 201, 209, 0.38) 61% 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 0 3px rgba(0, 0, 0, 0.12);
+}
+.sp-lab::after {                       /* a thin printed ring near the edge */
+  content: "";
+  position: absolute; inset: 5%;
+  border-radius: 50%;
+  border: 1px solid var(--rim);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.sp-lab-t {
+  align-self: end;
+  padding: 0 14% 18%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  font-size: clamp(10px, 8.2cqw, 24px);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.sp-lab-s {
+  align-self: start;
+  padding-top: 18%;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 9px;
+  font-size: clamp(8px, 4.2cqw, 12px);
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+@media (hover: hover) {
+  .sp-item:hover .sp-disc,
+  .sp-item:focus-visible .sp-disc { transform: scale(1.04) rotate(8deg); }
+}
+.sp-item:focus-visible .sp-disc { transform: scale(1.04) rotate(8deg); }
+
+/* disc colours: solid colours in the spirit of each game's own palette (lettering is plain text, no logos) */
+.c-puddle { --lab: #dd2c26; --ink: #ffffff; --rim: #ffffff; }
+/* Puddle Knights: plain lettering in Lilita One (SIL OFL, subset to Latin letters), a rounded sans close in feel to the game's own logo */
+@font-face { font-family: "Lilita One"; font-weight: 400; font-display: swap; src: url("art/lilita-one.woff2") format("woff2"); }
+.c-puddle .sp-lab-t { font-family: "Lilita One", var(--font-display); font-weight: 400; font-size: clamp(13px, 11cqw, 30px); line-height: 1.02; letter-spacing: 0.03em; }
+.c-crystal { --lab: #5b7391; --ink: #ffcf33; --rim: #d4e0ee; }
+/* Crystal Clash: golden lettering with a dark navy outline on a steel-blue face, after the game's own logo (same Lilita One as above) */
+.c-crystal .sp-lab-t {
+  font-family: "Lilita One", var(--font-display);
+  font-weight: 400;
+  font-size: clamp(13px, 11cqw, 30px);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 0.2em #15122f;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0 #15122f;
+}
+.c-crystal .sp-lab-s { color: #e6eef7; }
+.c-zelda   { --lab: #d3a62a; --ink: #1b1608; --rim: #1b1608; }
+.c-zelda2  { --lab: #0d0d10; --ink: #dcb64e; --rim: #dcb64e; }
+.c-celeste { --lab: #04050c; --ink: #ffffff; --rim: #78e2d0; }     /* (for the cartridges and the card, --lab is the colour of the label) */
+.c-kanji   { --lab: #2c3e6b; --ink: #f2efe4; --rim: #cdb67c; }
+
+/* ---------- 4. The diskette ---------- */
+.sp-disk {
+  position: relative;
+  display: block;
+  width: 88%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  background: #28261f;
+  border-radius: 3%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 13% 100%, 0 87%);
+  transition: transform 0.45s var(--ease);
+}
+.sp-disk::before {                     /* the metal shutter */
+  content: "";
+  position: absolute; left: 22%; top: 0;
+  width: 56%; height: 30%;
+  background: linear-gradient(90deg, #aeb3ba, #e7e9ec 42%, #a3a9b1);
+  border-radius: 0 0 2% 2%;
+}
+.sp-disk::after {                      /* its window */
+  content: "";
+  position: absolute; left: 58%; top: 4%;
+  width: 12%; height: 21%;
+  background: #28261f;
+  border-radius: 1%;
+}
+.sp-disk-wp {                          /* write-protect tab */
+  position: absolute; right: 5%; bottom: 5%;
+  width: 6%; height: 6%;
+  background: #0f0e0c;
+  border-radius: 8%;
+}
+.sp-disk-lab {
+  position: absolute;
+  left: 11%; right: 11%; top: 38%; bottom: 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  background: #ece6d6;
+  color: #1d1b18;
+  border-top: 3cqw solid var(--accent);
+}
+.sp-disk-t {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  font-size: clamp(10px, 8cqw, 20px);
+  line-height: 1.05;
+  text-align: center;
+}
+.sp-disk-staff { width: 62%; height: auto; fill: none; stroke: #1d1b18; stroke-width: 1; }
+.sp-disk-staff circle { fill: #1d1b18; stroke: none; }
+.sp-disk-staff .arr, .sp-disk-staff .neume { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .sp-item:hover .sp-disk, .sp-item:hover .sp-nes, .sp-item:hover .sp-gba, .sp-item:hover .sp-sd { transform: translateY(-5px) rotate(-2deg); }
+}
+.sp-item:focus-visible .sp-disk, .sp-item:focus-visible .sp-nes,
+.sp-item:focus-visible .sp-gba, .sp-item:focus-visible .sp-sd { transform: translateY(-5px) rotate(-2deg); }
+
+/* ---------- 5. The focus window ----------
+   Between the stage under an Expertise card (same dark sheet, same header) and the score viewer on the Works page
+   (it covers the page, is left with ✕ / Esc / the arrow keys). */
+.sp-focus {
+  --fp: clamp(12px, 3vw, 40px);
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--fp);
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sp-focus.is-open { opacity: 1; }
+.sp-focus-bg { position: absolute; inset: 0; background: rgba(8, 8, 7, 0.95); cursor: pointer; }
+
+.sp-sheet {
+  position: relative;
+  width: min(1040px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #141310;
+  border: 1px solid var(--line-light);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transform: translateY(24px);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sp-focus.is-open .sp-sheet { transform: none; }
+
+.sp-sheet-head {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px clamp(20px, 3.4vw, 44px) 18px;
+  border-bottom: 1px solid var(--line);
+}
+.sp-sheet-head .sp-count { margin: 0; }
+.sp-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(26px, 4.4vw, 52px) clamp(20px, 3.4vw, 44px);
+}
+.sp-sheet-foot {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px clamp(20px, 3.4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+.sp-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  background: none;
+  border: 1px solid var(--line-light);
+  color: var(--mute);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.sp-step:hover, .sp-step:focus-visible { color: var(--fg); border-color: var(--fg); outline: none; }
+.sp-step:disabled { opacity: 0.25; cursor: default; }
+.sp-step:disabled:hover { color: var(--mute); border-color: var(--line-light); }
+
+/* one project */
+.sp-detail {
+  display: grid;
+  grid-template-columns: minmax(180px, 320px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.sp-detail.is-in { animation: spDetailIn 0.45s var(--ease) both; }
+@keyframes spDetailIn { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+
+.sp-visual {                           /* stays in view while a long text scrolls past it */
+  position: sticky;
+  top: 0;
+  width: 100%;
+  max-width: 320px;
+  justify-self: center;
+  margin-top: clamp(0px, 3vw, 36px);
+}
+.sp-fly { display: block; width: 100%; will-change: transform; }
+.sp-visual .sp-obj { transform: none; transition: none; }
+/* in the window the disc turns its light, not its print: the lettering stays readable */
+.sp-visual .sp-disc { background: var(--face); box-shadow: 0 0 0 1px rgba(214, 218, 224, 0.38), 0 22px 44px rgba(0, 0, 0, 0.65); }
+.sp-visual .sp-disc::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: var(--sheen);
+  animation: spSheen 7s linear infinite;
+}
+@keyframes spSheen { to { transform: rotate(360deg); } }
+
+.sp-kind { display: block; color: var(--accent); }
+.sp-dtitle {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 3.6vw, 46px);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.sp-aka { margin: 10px 0 0; font-size: 12px; letter-spacing: 0.06em; color: var(--mute); }
+.sp-desc { margin: 22px 0 0; max-width: 58ch; font-size: 15px; line-height: 1.7; color: #c7c2b5; }
+.sp-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 12px 24px;
+  margin: 28px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sp-facts dt { padding-top: 2px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); }
+.sp-facts dd { margin: 0; color: var(--fg); }
+.sp-note { margin: 22px 0 0; max-width: 60ch; font-size: 12px; line-height: 1.8; color: var(--mute); }
+.sp-note a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s; }
+.sp-note a:hover { color: var(--accent); }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+
+/* a button whose address is not there yet */
+.expertise-stage-btn.is-pending,
+.expertise-stage-btn.is-pending:hover {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--line-light);
+  color: var(--mute);
+  cursor: default;
+}
+.expertise-stage-btn.is-pending .btn-arrow { display: none; }
+.expertise-stage-btn.is-pending::after { content: " · soon"; }
+body.lang-el-active .expertise-stage-btn.is-pending::after { content: " · σύντομα"; }
+
+/* ---------- 6. The cartridges (NES, GBA) and the SD card ----------
+   Plain drawings: no maker's name, no logo, no seal. Only the two NES labels carry artwork: the translated title logos
+   (art/zelda-logo.webp, art/zelda-2-logo.webp), cut out of their backgrounds so they sit on any label colour.
+   The label colour of each object is --lab (set per project in section 3). */
+.sp-nes, .sp-gba, .sp-sd {                 /* (--lab and --ink come from the project's colour class, section 3) */
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  transition: transform 0.45s var(--ease);
+}
+
+/* NES cartridge (after a real one): grey shell, ribbed strip on the left with a darker top and a pocket at the bottom, label on the right, a downward arrowhead below it */
+.sp-nes {
+  width: 84%;
+  aspect-ratio: 120 / 134;
+  background: linear-gradient(180deg, #aeaaae 0%, #9e9a9f 55%, #8f8b91 100%);
+  clip-path: polygon(0 2%, 2.5% 0, 97.5% 0, 100% 2%, 100% 96%, 97% 100%, 3% 100%, 0 96%);
+}
+.sp-nes::after {                        /* the arrowhead: this end goes into the console */
+  content: ""; position: absolute; left: 61%; top: 74%;
+  width: 9cqw; height: 6.5cqw; transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.22);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.sp-nes-ribs {                          /* the ribbed strip: fine horizontal ribs, a darker block at the top */
+  position: absolute; left: 8%; width: 17%; top: 4%; bottom: 15%;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.16), transparent 12%, transparent 88%, rgba(255, 255, 255, 0.12)),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0 1.5cqw, rgba(0, 0, 0, 0.2) 1.5cqw 1.8cqw, transparent 1.8cqw 3.2cqw);
+}
+.sp-nes-ribs::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 11.5%;
+  background: rgba(0, 0, 0, 0.2); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.sp-nes-label {
+  position: absolute; left: 30%; right: 7%; top: 4%; height: 63%;
+  display: grid; place-items: center;
+  background: var(--lab, var(--accent));
+  border-radius: 1.2cqw;
+  box-shadow: 0 0 0 1.2cqw rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.sp-nes-label::after {                  /* a thin printed frame */
+  content: ""; position: absolute; inset: 4.5%;
+  border: 1px solid var(--ink, #1b1608); opacity: 0.32; border-radius: 0.8cqw; pointer-events: none;
+}
+.sp-nes-logo { width: 82%; height: auto; max-height: 80%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+.sp-nes-name {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 22px; font-size: clamp(14px, 13cqw, 40px);
+  line-height: 1; letter-spacing: 0.04em; text-align: center; text-transform: uppercase; color: var(--ink, #1b1608);
+}
+.sp-nes-label:not(.no-logo) .sp-nes-name {        /* the logo is there: the text stays only for screen readers */
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.sp-nes-shroud {                        /* the pocket under the ribs */
+  position: absolute; left: 8%; width: 17%; bottom: 3.5%; height: 9%;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 1cqw 1cqw 0 0;
+  box-shadow: inset 0 0.5cqw 0 rgba(0, 0, 0, 0.12);
+}
+
+/* GBA cartridge (after a real one): dark charcoal shell with sloped shoulders, a wide recessed label, an arrowhead set into the bottom edge */
+.sp-gba {
+  width: 92%;
+  aspect-ratio: 1.5;
+  background: linear-gradient(180deg, #44474a 0%, #383b3e 55%, #2e3134 100%);
+  clip-path: polygon(0 15%, 3% 8%, 6.5% 0, 93.5% 0, 97% 8%, 100% 15%, 100% 95%, 97% 100%, 3% 100%, 0 95%);
+}
+.sp-gba::before {                       /* the band along the top (a plain groove, no lettering) */
+  content: ""; position: absolute; left: 13%; right: 13%; top: 6%; height: 7%;
+  background: rgba(0, 0, 0, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  border-radius: 1cqw;
+}
+.sp-gba::after {                        /* the arrowhead: this end goes into the console */
+  content: ""; position: absolute; left: 50%; bottom: 3.5%;
+  width: 9cqw; height: 5.5cqw; transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.sp-gba-ribs { display: none; }
+.sp-gba-label {
+  position: absolute; left: 12%; right: 12%; top: 20%; height: 62%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7%;
+  background: var(--lab, var(--accent)); color: var(--ink, #1b1608);
+  border-radius: 1.2cqw;
+  box-shadow: 0 0 0 1.2cqw rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+.sp-gba-label::after {                  /* a thin printed frame */
+  content: ""; position: absolute; inset: 5%;
+  border: 1px solid var(--ink, #1b1608); opacity: 0.3; border-radius: 0.8cqw; pointer-events: none;
+}
+.sp-gba-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; -webkit-user-drag: none; user-select: none; }
+.sp-gba-label:not(.no-art)::after { display: none; }
+.sp-gba-label:not(.no-art) .sp-gba-t,
+.sp-gba-label:not(.no-art) .sp-gba-s {          /* the picture carries the title: the text stays only for screen readers */
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.sp-gba-t {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 18px; font-size: clamp(12px, 12cqw, 32px);
+  line-height: 1; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.sp-gba-s {
+  font-family: var(--font-body); font-style: normal;
+  font-size: 9px; font-size: clamp(8px, 4.4cqw, 13px);
+  line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.9;
+}
+
+/* SD card: the clipped corner, the notch on the side, the gold contacts */
+.sp-sd {
+  width: 66%;
+  aspect-ratio: 24 / 32;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lab, var(--accent)) 88%, #fff), var(--lab, var(--accent)) 40%, color-mix(in srgb, var(--lab, var(--accent)) 82%, #000));
+  clip-path: polygon(0 0, 79% 0, 100% 15%, 100% 100%, 0 100%, 0 73%, 4.5% 70%, 4.5% 63%, 0 60%);
+}
+.sp-sd-ribs {
+  position: absolute; left: 12%; top: 4.5%; width: 34%; height: 7%;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0 2.4cqw, transparent 2.4cqw 6.4cqw);
+}
+.sp-sd-label {
+  position: absolute; left: 11%; right: 11%; top: 17%; height: 53%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%;
+  background: #ece6d6; color: #1d1b18;
+  border-radius: 2.4cqw;
+}
+.sp-sd-mark { width: 44%; height: auto; fill: none; stroke: #1d1b18; stroke-width: 1.6; }
+.sp-sd-mark .cell { opacity: 0.55; }
+.sp-sd-mark .cross { stroke-dasharray: 4 4; opacity: 0.3; stroke-width: 1.2; }
+.sp-sd-mark .ji { fill: #1d1b18; stroke: none; }          /* 字 ("character"), a brush-style glyph (Yuji Boku, SIL OFL) drawn as a path, so no font is loaded */
+.sp-sd-t {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 10px; font-size: clamp(8px, 9.5cqw, 19px);
+  line-height: 1.05; text-align: center; text-transform: uppercase;
+}
+.sp-sd-pins {
+  position: absolute; left: 12%; right: 12%; bottom: 0; height: 12%;
+  background: repeating-linear-gradient(90deg, #cfae4f 0 7.2%, transparent 7.2% 12.5%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* screenshots (the Zelda patches): the game's own pixels, shown sharp */
+.sp-shots { margin-top: 38px; }
+.sp-shots-title { display: block; margin-bottom: 14px; color: var(--mute); }
+.sp-shots-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+.sp-shot { margin: 0; min-width: 0; }
+.sp-shot img {
+  display: block; width: 100%; height: auto; aspect-ratio: 8 / 7;
+  background: #000; border: 1px solid var(--line-light);
+  image-rendering: pixelated; -webkit-user-drag: none;
+}
+.sp-shot figcaption { margin-top: 8px; font-size: 10px; line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+
+/* ---------- 7. Phones ---------- */
+@media (max-width: 768px) {
+  .sp-main { padding-top: 96px; }
+  .sp-grid { --sp-d: calc((100% - 18px) / 2); gap: 32px 18px; }
+  .sp-name { font-size: 16px; }
+  .sp-meta { font-size: 10px; letter-spacing: 0.1em; }
+
+  /* the window fills the screen, like the Expertise stage does on a phone */
+  .sp-focus { padding: 0; }
+  .sp-sheet { width: 100%; height: 100%; max-height: none; border: 0; box-shadow: none; }
+  @supports (height: 100dvh) { .sp-focus { height: 100dvh; } }
+  .sp-sheet-head { padding-left: 20px; padding-right: 20px; }
+  .sp-sheet-body { padding: 26px 20px 30px; }
+  .sp-sheet-foot { padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .sp-step { padding: 11px 14px; }
+  .sp-detail { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .sp-visual { position: static; max-width: min(210px, 56vw); margin-top: 0; justify-self: center; }
+  .sp-facts { grid-template-columns: minmax(0, 1fr); gap: 2px 0; }
+  .sp-facts dd { margin-bottom: 12px; }
+  .sp-actions .expertise-stage-btn { flex: 1 1 100%; text-align: center; padding-left: 18px; padding-right: 18px; }
+  .sp-actions .btn-arrow { display: none; }
+  .sp-end .expertise-stage-btn { padding-left: 24px; padding-right: 24px; }
+}
+/* a phone held sideways, or any short window: the picture sits beside the words again, but smaller */
+@media (max-width: 900px) and (max-height: 480px) {
+  .sp-detail { grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .sp-visual { max-width: 190px; }
+}
+
+/* ---------- 8. Title-screen intro and entrance ----------
+   A black screen with the title in the middle; the word travels to the page's own title while the black fades
+   (timings in side-projects.js). Then the title's line is drawn and the discs are put down one after another. */
+.sp-intro { position: fixed; inset: 0; z-index: 9999; display: none; animation: spIntroFail 0.5s ease 6s forwards; }
+html.sp-intro-on .sp-intro { display: block; }
+.sp-intro-bg { position: absolute; inset: 0; background: #000; }
+.sp-intro-word { white-space: nowrap; pointer-events: none; will-change: transform, opacity; color: var(--fg); }
+@keyframes spIntroFail { to { opacity: 0; visibility: hidden; } }          /* safety net: if the script never runs, the black screen clears itself */
+
+html.sp-intro-on:not(.sp-landed),
+html.sp-intro-on:not(.sp-landed) body { overflow: hidden; }
+/* before the word has landed, everything it will reveal waits (and shows itself after 6.5 s if the script never runs) */
+html.sp-intro-on:not(.sp-landed) .sp-title { visibility: hidden; animation: spIntroShow 0.01s linear 6.5s forwards; }
+html.sp-intro-on:not(.sp-landed) .sp-sub,
+html.sp-intro-on:not(.sp-landed) .sp-group-title,
+html.sp-intro-on:not(.sp-landed) .sp-cell,
+html.sp-intro-on:not(.sp-landed) .sp-end { opacity: 0; animation: spIntroShow 0.01s linear 6.5s forwards; }
+@keyframes spIntroShow { to { opacity: 1; visibility: visible; } }
+
+html.sp-landed .sp-title::after { animation: spLine 0.6s var(--ease) both; }
+html.sp-landed .sp-sub,
+html.sp-landed .sp-group-title,
+html.sp-landed .sp-end { animation: spFade 0.7s var(--ease) 0.35s both; }
+html.sp-landed .sp-cell { animation: spPutDown 0.6s cubic-bezier(0.3, 0.8, 0.35, 1) both; animation-delay: calc(var(--n, 0) * 0.12s + 0.4s); }
+@keyframes spLine    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes spFade    { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spPutDown { from { translate: 0 -60px; opacity: 0; } 60% { opacity: 1; } to { translate: 0 0; opacity: 1; } }
+
+/* ---------- 9. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sp-intro { display: none !important; }
+  html.sp-landed .sp-title::after,
+  html.sp-landed .sp-sub,
+  html.sp-landed .sp-group-title,
+  html.sp-landed .sp-end,
+  html.sp-landed .sp-cell { animation: none; }
+  .sp-obj, .sp-focus, .sp-sheet { transition: none; }
+  .sp-visual .sp-disc::before { animation: none; }
+  .sp-detail.is-in { animation: none; }
+}

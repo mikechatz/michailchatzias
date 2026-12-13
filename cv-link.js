@@ -18,6 +18,7 @@
     var file = link.getAttribute("data-cv-base") + "CV-Michail-Chatziasemidis-" + langNow() + ".pdf";
     link.setAttribute("href", file);
     link.setAttribute("download", file.split("/").pop());
+    if (location.protocol === "file:") { link.hidden = false; return; }   // opened straight from the folder: browsers cannot check files there, so show the link
     if (file in known) { link.hidden = !known[file]; return; }
     link.hidden = true;
     fetch(file, { method: "HEAD" }).then(function (r) { known[file] = r.ok; }, function () { known[file] = false; })

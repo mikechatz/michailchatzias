@@ -17,6 +17,7 @@
 - [Works](https://michailchatzias.com/#works): Selected Audio tracks of compositions.
 - [Work Catalogue, Recordings and Scores](https://michailchatzias.com/works/): The full work catalogue, recordings and score previews.
 - [Gallery](https://michailchatzias.com/gallery/): Videos and photographs of concerts, by year.
+- [Side Projects](https://michailchatzias.com/side-projects/): Game translations and localisations into Greek, and software tools for musicians.
 - [Contact](https://michailchatzias.com/contact/): Message form and direct links.
 
 ## Biography
@@ -35,11 +36,17 @@ He holds an Integrated Master's Degree in Music Composition from the Department 
 - **Orchestration:** Expanding an original musical sketch into a full-fledged instrumental and orchestral arrangement.
 - **Violin:** Live performance, acoustic recording, and collaborations with ensembles and producers.
 - **Sound Design:** Custom sound creation using analogue and digital modular synthesizers, and full sample manipulation.
+- **Side Projects:** Translations, localisations and software tools made alongside the music.
 
 ## Selected Works
 
 - **emmonæ (abbr.)** — Available on SoundCloud: https://soundcloud.com/michailchatzias/emmonae-abbr-2024
 - **lo-fi{re} — a lo-fi soundscape** — Featured on the Electronic Music Concert | 2024 album by smART | sonic & media Art (Bandcamp)
+
+## Side Projects
+
+- **Game translations:** Puddle Knights (Steam, Modern Greek), Crystal Clash (Steam, Modern Greek interface), The Legend of Zelda and Zelda II (NES, Ancient Greek, released as patches: https://www.romhacking.net/translations/6245/ and https://www.romhacking.net/translations/6267/; translator profile https://www.romhacking.net/community/6944/), Celeste (Game Boy Advance, Modern Greek), Japanese Kanji Study (Android).
+- **ByzantineNotation:** a plugin for MuseScore that converts between Byzantine neumes and staff notation. In development, GPL-3.0, built with AI agents and designed and tested by Michaïl Chatziasemidis; it draws on the open-source Neanes project.
 
 ## Collaborations & Performances
 

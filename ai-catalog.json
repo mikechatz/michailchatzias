@@ -115,6 +115,7 @@
       { "name": "Works", "url": "https://michailchatzias.com/#works" },
       { "name": "Work Catalogue, Recordings and Scores", "url": "https://michailchatzias.com/works/" },
       { "name": "Gallery", "url": "https://michailchatzias.com/gallery/" },
+      { "name": "Side Projects: game translations and software tools", "url": "https://michailchatzias.com/side-projects/" },
       { "name": "Contact", "url": "https://michailchatzias.com/contact/" }
     ],
     "languages": ["en", "el"],

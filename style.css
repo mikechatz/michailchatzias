@@ -608,10 +608,15 @@ nav {
    PANELS 1..4 CONTENT STYLING
    ========================================================================== */
 .expertise-grid {
+  /* six columns: a card spans two (three across); the cards marked x-wide span three (3 + 2 with five cards,
+     so no card is left alone on a row). Phones: see the max-width 768px block further down. */
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border-top: 1px solid var(--line);
 }
+.expertise-card { grid-column: span 2; }
+.expertise-card.x-wide { grid-column: span 3; }
+.expertise-card.x-wide p { max-width: 46ch; }      /* a wide card keeps its text as narrow as the others, so the justified lines do not stretch */
 
 .expertise-card {
   padding: 32px 20px 40px 0;
@@ -2017,6 +2022,10 @@ body [data-soon] > .score-placeholder p.lang-cn { display: none !important; }
   .expertise-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .expertise-card,
+  .expertise-card.x-wide { grid-column: auto; }
+  .expertise-card.x-last { grid-column: 1 / -1; }     /* the last card takes the whole last row (no card left alone) */
+  .expertise-card.x-wide p { max-width: none; }
 
   /* Mobile Full-Screen Slide-in Overlay: slides in from the LEFT (translateX(-100%) -> 0) */
   .expertise-detail-stage {
@@ -2294,3 +2303,34 @@ html.intro-landed .hero-block .hero-meta,
 html.intro-landed .hero-block .hero-footer { animation: mainIntroFade 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
 @keyframes mainIntroFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mainIntroFail { to { opacity: 0; visibility: hidden; } }   /* safety net: if the script never runs, the black screen clears itself */
+
+/* ==========================================================================
+   SIDE PROJECTS (main page): the discs in the Expertise stage, the note in the Works tab
+   ========================================================================== */
+.sp-teaser {                          /* the five objects of the subpage, as a row of small pictures */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  padding: 6px 0;
+}
+.sp-teaser img {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  max-height: 132px;
+  max-width: 31%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.works-side-text {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--mute);
+}

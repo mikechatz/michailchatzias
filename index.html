@@ -339,7 +339,11 @@
             <!-- ───────── English cards ─────────
                  To add or remove a card: copy a whole card (EN + EL) and make sure
                  data-expertise-target matches the id of its stage below
-                 (stage id = "expertise-stage-" + target). -->
+                 (stage id = "expertise-stage-" + target).
+                 LAYOUT: the grid has six columns; a card spans two (three across), the cards marked x-wide span three
+                 (so 3 + 2 now, with no card left alone on a row). On phones the grid has two columns and the card
+                 marked x-last takes the whole last row. With a sixth card: remove x-wide and x-last from all the cards
+                 (3 + 3 on screens, 2 + 2 + 2 on phones). With a seventh: keep x-last on the last one only. -->
             <div class="expertise-card lang-en" data-expertise-target="composition">
               <span class="label">01</span>
               <h3>Composition</h3>
@@ -355,13 +359,18 @@
               <h3>Violin</h3>
               <p>Live performance, acoustic recording, and collaborations with ensembles and producers.</p>
             </div>
-            <div class="expertise-card lang-en" data-expertise-target="sound-design">
+            <div class="expertise-card lang-en x-wide" data-expertise-target="sound-design">
               <span class="label">04</span>
               <h3>Sound Design</h3>
               <p>Custom sound creation, utilising analogue and digital modular synthesizers, and full sample manipulation.</p>
             </div>
-          <!-- <div class="expertise-card lang-en" data-expertise-target="game-audio">
+            <div class="expertise-card lang-en x-wide x-last" data-expertise-target="side-projects">
               <span class="label">05</span>
+              <h3>Side Projects</h3>
+              <p>Game translations, localisations and software tools, developed alongside the music.</p>
+            </div>
+          <!-- <div class="expertise-card lang-en" data-expertise-target="game-audio">
+              <span class="label">06</span>
               <h3>Game Audio</h3>
               <p>Adaptive, interactive scoring and implementation in audio middleware.</p>
             </div> -->
@@ -382,13 +391,18 @@
               <h3>ΒΙΟΛΙ</h3>
               <p>Ζωντανή ερμηνεία, ηχογραφήσεις, και συνεργασίες με σύνολα και παραγωγούς.</p>
             </div>
-            <div class="expertise-card lang-el" data-expertise-target="sound-design">
+            <div class="expertise-card lang-el x-wide" data-expertise-target="sound-design">
               <span class="label">04</span>
               <h3>SOUND DESIGN</h3>
               <p>Πρωτότυπη δημιουργία ήχων, με χρήση αναλογικών και ψηφιακών αρθρωτών συνθετητών, και πλήρη επεξεργασία δειγμάτων.</p>
             </div>
-            <!-- <div class="expertise-card lang-el" data-expertise-target="game-audio">
+            <div class="expertise-card lang-el x-wide x-last" data-expertise-target="side-projects">
               <span class="label">05</span>
+              <h3>ΠΑΡΑΛΛΗΛΑ ΕΡΓΑ</h3>
+              <p>Μεταφράσεις παιχνιδιών, τοπικοποιήσεις και εργαλεία λογισμικού, παράλληλα με τη μουσική.</p>
+            </div>
+            <!-- <div class="expertise-card lang-el" data-expertise-target="game-audio">
+              <span class="label">06</span>
               <h3>GAME AUDIO</h3>
               <p>Προσαρμοστική μουσική και υλοποίηση σε σύγχρονο audio middleware.</p>
             </div> -->
@@ -781,6 +795,69 @@
             </div>
           </div>
 
+          <!-- ============================================================
+               STAGE: SIDE PROJECTS   (opened by the card with data-expertise-target="side-projects")
+               ============================================================ -->
+          <div class="expertise-detail-stage" id="expertise-stage-side-projects">
+            <div class="expertise-stage-header">
+              <div class="expertise-stage-title-wrap">
+                <span class="label expertise-stage-meta">
+                  <span class="lang-en">05 / SIDE PROJECTS</span>
+                  <span class="lang-el">05 / ΠΑΡΑΛΛΗΛΑ ΕΡΓΑ</span>
+                </span>
+                <h3 class="expertise-stage-title">
+                  <span class="lang-en">Translations &amp; Tools</span>
+                  <span class="lang-el">Μεταφράσεις &amp; Εργαλεία</span>
+                  <span class="lang-cn"></span>
+                </h3>
+              </div>
+              <button class="expertise-stage-close-btn" aria-label="Close details">✕</button>
+            </div>
+
+            <div class="stage-intro">
+              <p class="lang-en">Game translations and localisations into Greek, and software tools for musicians.</p>
+              <p class="lang-el">Μεταφράσεις και τοπικοποιήσεις παιχνιδιών στα ελληνικά, και εργαλεία λογισμικού για μουσικούς.</p>
+            </div>
+
+            <div class="score-zigzag-row row-left">
+              <div class="score-preview-box">
+                <div class="sp-teaser" aria-hidden="true">
+                  <img src="side-projects/art/icon-zelda.webp" alt="" width="268" height="300" loading="lazy" decoding="async">
+                  <img src="side-projects/art/icon-celeste.webp" alt="" width="318" height="300" loading="lazy" decoding="async">
+                  <img src="side-projects/art/icon-byzantine.webp" alt="" width="297" height="300" loading="lazy" decoding="async">
+                </div>
+              </div>
+              <div class="score-text-box">
+                <span class="label">
+                  <span class="lang-en">TRANSLATION · CODE</span>
+                  <span class="lang-el">ΜΕΤΑΦΡΑΣΗ · ΚΩΔΙΚΑΣ</span>
+                </span>
+                <h4><span class="lang-en">Open one up</span><span class="lang-el">Ανοίξτε ένα</span><span class="lang-cn">打开</span></h4>
+                <p class="lang-en">Game translations for the NES, the Game Boy Advance, Steam and Android, and a plugin for MuseScore. Each one opens with its story and its links.</p>
+                <p class="lang-el">Μεταφράσεις παιχνιδιών για NES, Game Boy Advance, Steam και Android, και ένα πρόσθετο για το MuseScore. Κάθε έργο ανοίγει με την ιστορία και τους συνδέσμους του.</p>
+              </div>
+            </div>
+
+            <div class="expertise-stage-cta-wrap">
+              <div class="stage-cta-buttons">
+                <a href="side-projects/" class="expertise-stage-btn">
+                  <span class="lang-en">See the side projects<span class="btn-arrow"> →</span></span>
+                  <span class="lang-el">Δείτε τα έργα<span class="btn-arrow"> →</span></span>
+                </a>
+                <a href="contact/?subject=side-project" class="expertise-stage-btn is-solid">
+                  <span class="lang-en">Get in touch<span class="btn-arrow"> →</span></span>
+                  <span class="lang-el">Επικοινωνήστε μαζί μου<span class="btn-arrow"> →</span></span>
+                </a>
+              </div>
+              <button class="expertise-stage-close-btn bottom-close-btn" aria-label="Close details">
+                <span>✕</span>
+                <span class="close-btn-text lang-en">Close</span>
+                <span class="close-btn-text lang-el">Κλείσιμο</span>
+                <span class="close-btn-text lang-cn">关闭</span>
+              </button>
+            </div>
+          </div>
+
           <div class="panel-footer">
             <span class="label">02 / 05</span>
             <span class="label lang-en slide-next-hint" data-tab-index="2">Works →</span>
@@ -924,6 +1001,25 @@
               <a href="works/" class="expertise-stage-btn">
                 <span class="lang-en">Full catalogue<span class="btn-arrow"> →</span></span>
                 <span class="lang-el">Πλήρης κατάλογος έργων<span class="btn-arrow"> →</span></span>
+              </a>
+            </div>
+
+            <!-- ───────── SIDE PROJECTS: a short note and a button to /side-projects/ ───────── -->
+            <div class="works-group works-side">
+              <h3 class="works-subhead">
+                <span class="lang-en">Side projects</span>
+                <span class="lang-el">Παράλληλα έργα</span>
+              </h3>
+              <p class="works-side-text">
+                <span class="lang-en">Game translations into Greek, and a plugin for MuseScore.</span>
+                <span class="lang-el">Μεταφράσεις παιχνιδιών στα ελληνικά, και ένα πρόσθετο για το MuseScore.</span>
+              </p>
+            </div>
+
+            <div class="panel-cta">
+              <a href="side-projects/" class="expertise-stage-btn">
+                <span class="lang-en">Translations &amp; tools<span class="btn-arrow"> →</span></span>
+                <span class="lang-el">Μεταφράσεις &amp; εργαλεία<span class="btn-arrow"> →</span></span>
               </a>
             </div>
           </div>
