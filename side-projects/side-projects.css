@@ -272,6 +272,9 @@ html.sp-lock body { overflow: hidden; }
   line-height: 1.05;
   text-align: center;
 }
+.sp-disk-logo { width: 52%; height: auto; display: block; }
+.sp-disk-lab:not(.no-logo) .sp-disk-staff { display: none; }
+.sp-disk-lab:not(.no-logo) .sp-disk-t { font-size: clamp(11px, 9.5cqw, 22px); letter-spacing: 0.04em; }
 .sp-disk-staff { width: 62%; height: auto; fill: none; stroke: #1d1b18; stroke-width: 1; }
 .sp-disk-staff circle { fill: #1d1b18; stroke: none; }
 .sp-disk-staff .arr, .sp-disk-staff .neume { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -604,6 +607,7 @@ body.lang-el-active .expertise-stage-btn.is-pending::after { content: " · σύ�
   .sp-facts dd { margin-bottom: 12px; }
   .sp-actions .expertise-stage-btn { flex: 1 1 100%; text-align: center; padding-left: 18px; padding-right: 18px; }
   .sp-actions .btn-arrow { display: none; }
+  .sp-actions > .sp-act-l { flex: 1 1 100%; }
   .sp-end .expertise-stage-btn { padding-left: 24px; padding-right: 24px; }
 }
 /* a phone held sideways, or any short window: the picture sits beside the words again, but smaller */
