@@ -46,7 +46,7 @@ He holds an Integrated Master's Degree in Music Composition from the Department 
 ## Side Projects
 
 - **Game translations:** Puddle Knights (Steam, Modern Greek), Crystal Clash (Steam, Modern Greek interface), The Legend of Zelda and Zelda II (NES, Ancient Greek, released as patches: https://www.romhacking.net/translations/6245/ and https://www.romhacking.net/translations/6267/; translator profile https://www.romhacking.net/community/6944/), Celeste (Game Boy Advance, Modern Greek), Japanese Kanji Study (Android).
-- **Nenano:** a plugin for MuseScore that converts between Byzantine neumes and staff notation (https://mikechatz.github.com/Nenano/, Greek: https://mikechatz.github.com/Nenano/el/). Released, GPL-3.0, an AI-enabled development built with AI agents and designed and tested by Michaïl Chatziasemidis; it draws on the open-source Neanes project.
+- **Nenano:** a plugin for MuseScore that converts between Byzantine neumes and staff notation (https://mikechatz.github.io/Nenano/, Greek: https://mikechatz.github.io/Nenano/el/). Released, GPL-3.0, an AI-enabled development built with AI agents and designed and tested by Michaïl Chatziasemidis; it draws on the open-source Neanes project.
 
 ## Collaborations & Performances
 
